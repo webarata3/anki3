@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "public": "public",
+    "site": "webarata3-anki3",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

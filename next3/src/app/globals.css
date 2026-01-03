@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme {
+  --color-primry: #183aa6;
+  --color-blue: #007bff;
+  --color-hover-color: #9999ff;
+  
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  --animate-fadeIn: fadeIn 0.15s ease-in;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .modal-backdrop::backdrop {
+    @apply bg-black/50 p-2; 
+  }
+
+  .modal-backdrop:modal::backdrop {
+    @apply opacity-100 animate-fadeIn;
+  }
+}
+
+.button-positive {
+  @apply text-sm px-3 py-12 py-1 bg-white text-primary rounded-xl border-[1px] border-primary hover:bg-primary hover:text-white disabled:bg-black;
+}
