@@ -1,5 +1,6 @@
 import { LANG_TYPE, WordPair } from '@/components/types';
 import WordCard from '@/components/word_card';
+import clsx from 'clsx';
 
 export default function WordPairCard({
   index,
@@ -15,7 +16,10 @@ export default function WordPairCard({
   selectedLang: 'japanese' | 'english';
 }): React.ReactElement {
   return (
-    <li className="mb-2 pb-2 border-b" onClick={() => handleClick(index)}>
+    <li
+      className={clsx('py-2 border-b', clicked && 'bg-accent/20')}
+      onClick={() => handleClick(index)}
+    >
       <WordCard
         words={wordPair.japanese}
         isView={selectedLang === LANG_TYPE.JAPANESE || clicked}

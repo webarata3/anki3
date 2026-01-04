@@ -4,7 +4,6 @@ import { Kosugi_Maru } from 'next/font/google';
 import './globals.css';
 
 const kosugiMaru = Kosugi_Maru({
-  variable: '--font-kosugi-maru',
   subsets: ['cyrillic', 'latin'],
   weight: '400',
 });
@@ -21,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body className={clsx(kosugiMaru.variable, 'antialiased bg-white min-h-screen')}>
+      <body className={clsx(kosugiMaru.className, 'antialiased bg-white min-h-screen')}>
         {children}
       </body>
     </html>
