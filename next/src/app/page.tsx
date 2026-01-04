@@ -2,7 +2,7 @@
 
 import CsvFile from '@/components/csv_file';
 import FileName from '@/components/file_name';
-import Footter from '@/components/footer';
+import Footer from '@/components/footer';
 import Header from '@/components/header';
 import LangSelect from '@/components/lang_select';
 import { saveFile } from '@/components/localstorage_util';
@@ -45,7 +45,7 @@ export default function Home(): React.ReactElement {
   return (
     <section>
       <Header />
-      <div>
+      <div className="mb-12">
         <SavedFile setText={setText} fileNames={fileNames} />
         <CsvFile setNewFile={setNewFile} />
         <FileName fileName={fileName} />
@@ -58,7 +58,7 @@ export default function Home(): React.ReactElement {
           </ul>
         )}
       </div>
-      <Footter />
+      <Footer />
     </section>
   );
 }

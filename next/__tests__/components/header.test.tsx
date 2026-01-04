@@ -1,7 +1,7 @@
-import Header from '@/components/Header';
+import Header from '@/components/header';
 import { render, screen } from '@testing-library/react';
 
-describe('Header', () => {
+describe('Headerのテスト', () => {
   it('ヘッダーが表示される', () => {
     render(<Header />);
 
