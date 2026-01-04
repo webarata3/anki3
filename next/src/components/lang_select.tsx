@@ -23,6 +23,7 @@ export default function LangSelect({
       {radioProps.map(radio => {
         return (
           <LangRadio
+            key={radio.value}
             label={radio.label}
             value={radio.value}
             selectedWord={selectedWord}
