@@ -1,22 +1,21 @@
 import { LANG_TYPE, WordPair } from '@/components/types';
 import WordCard from '@/components/word_card';
-import { useState } from 'react';
 
 export default function WordPairCard({
+  index,
+  clicked,
+  handleClick,
   wordPair,
   selectedLang,
 }: {
+  index: number;
+  clicked: boolean;
+  handleClick: (index: number) => void;
   wordPair: WordPair;
   selectedLang: 'japanese' | 'english';
 }): React.ReactElement {
-  const [clicked, setClicked] = useState<boolean>(false);
-
-  const handleClick = () => {
-    setClicked(!clicked);
-  };
-
   return (
-    <li className="mb-2 pb-2 border-b" onClick={handleClick}>
+    <li className="mb-2 pb-2 border-b" onClick={() => handleClick(index)}>
       <WordCard
         words={wordPair.japanese}
         isView={selectedLang === LANG_TYPE.JAPANESE || clicked}

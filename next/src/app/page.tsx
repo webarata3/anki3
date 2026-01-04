@@ -16,10 +16,25 @@ export default function Home(): React.ReactElement {
   const [fileName, setFileName] = React.useState<string | null>(null);
   const [wordPairs, setWordPairs] = React.useState<WordPair[] | null>(null);
   const [fileNames, setFileNames] = React.useState<string[]>([]);
+  const [clickedIndexes, setClickedIndexes] = React.useState<boolean[]>([]);
 
-  const setText = (text: string, fileName: string): void => {
+  const setText = (text: string, fileName: string, isInit = false): void => {
     const csvReader = new CsvReader(text);
-    setWordPairs(csvReader.readWordPairs());
+    const tempWordPairs = csvReader.readWordPairs();
+    setWordPairs(tempWordPairs);
+    const initialClickedIndexes: boolean[] = Array(tempWordPairs.length).fill(false);
+    if (isInit) {
+      const tempClickedIndexes = localStorage.getItem('clickedIndexes');
+      if (tempClickedIndexes === null) {
+        setClickedIndexes(initialClickedIndexes);
+      } else {
+        const clickedArray = tempClickedIndexes.split('').map(v => v === '1');
+        setClickedIndexes(clickedArray);
+      }
+    } else {
+      localStorage.setItem('lastOpenedFile', fileName);
+      setClickedIndexes(initialClickedIndexes);
+    }
     setFileName(fileName);
   };
 
@@ -40,7 +55,18 @@ export default function Home(): React.ReactElement {
       return;
     }
     setFileNames(csvNames.split(','));
+    const lastOpenedFile = localStorage.getItem('lastOpenedFile');
+    if (lastOpenedFile !== null) {
+      setText(localStorage.getItem(lastOpenedFile) || '', lastOpenedFile, true);
+    }
   }, []);
+
+  const handleClick = (index: number): void => {
+    const newClickedIndexes = [...clickedIndexes];
+    newClickedIndexes[index] = !newClickedIndexes[index];
+    setClickedIndexes(newClickedIndexes);
+    localStorage.setItem('clickedIndexes', newClickedIndexes.map(v => (v ? '1' : '0')).join(''));
+  };
 
   return (
     <section>
@@ -53,7 +79,14 @@ export default function Home(): React.ReactElement {
         {wordPairs !== null && (
           <ul>
             {wordPairs.map((pair, index) => (
-              <WordPairCard wordPair={pair} selectedLang={selectedLang} key={index} />
+              <WordPairCard
+                key={index}
+                index={index}
+                clicked={clickedIndexes[index]}
+                handleClick={handleClick}
+                wordPair={pair}
+                selectedLang={selectedLang}
+              />
             ))}
           </ul>
         )}
