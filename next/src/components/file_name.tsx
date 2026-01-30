@@ -2,9 +2,9 @@ export default function FileName({ fileName }: { fileName: string | null }): Rea
   return (
     <>
       {fileName === null ? (
-        <div>ファイルが選択されていません</div>
+        <div className="m-2">ファイルが選択されていません</div>
       ) : (
-        <div>{`現在のファイル [ ${fileName} ]`}</div>
+        <div className="m-2">{`現在のファイル [ ${fileName} ]`}</div>
       )}
     </>
   );

@@ -1,36 +1,40 @@
-import { useEffect, useRef } from 'react';
+import clsx from 'clsx';
+import { useEffect, useRef, useState } from 'react';
 
 type Props = {
-  isOpen?: boolean;
+  isOpen: boolean;
+  close: () => void;
   children: React.ReactNode;
 };
 
-const Dialog = ({ isOpen, children }: Props): React.ReactElement => {
+export default function Dialog({ isOpen, close, children }: Props): React.ReactElement {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const dialogElement = dialogRef.current;
-    if (!dialogElement) {
-      return;
-    }
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
     if (isOpen) {
-      if (dialogElement.hasAttribute('open')) {
-        return;
-      }
-      dialogElement.showModal();
-    } else {
-      if (!dialogElement.hasAttribute('open')) {
-        return;
-      }
-      dialogElement.close();
+      dialog.showModal();
+      setVisible(true);
+    } else if (dialog.open) {
+      setVisible(false);
+      const timer = setTimeout(() => {
+        dialog.close();
+      }, 200); // animation と同じ時間
+      return () => clearTimeout(timer);
     }
   }, [isOpen]);
 
   return (
-    <dialog className="modal-backdrop p-2" ref={dialogRef}>
-      {children}
+    <dialog ref={dialogRef} className="modal w-full h-screen">
+      <div className={clsx('modal-box', visible ? 'animate-dialog-in' : 'animate-dialog-out')}>
+        {children}
+      </div>
+      <div className="modal-backdrop h-screen">
+        <button onClick={close}>close</button>
+      </div>
     </dialog>
   );
-};
-
-export default Dialog;
+}

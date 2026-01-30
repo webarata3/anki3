@@ -19,7 +19,7 @@ export default function LangSelect({
   changeLang: (langType: LangType) => void;
 }): React.ReactElement {
   return (
-    <div className="flex gap-x-4">
+    <div className="flex gap-x-4 m-2">
       {radioProps.map(radio => {
         return (
           <LangRadio

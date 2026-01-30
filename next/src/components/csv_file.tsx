@@ -10,7 +10,7 @@ const cutExt = (fileName: string): string => {
   return fileName.substring(0, lastDotIndex);
 };
 
-const CsvFile = ({ setNewFile }: Props): React.ReactElement => {
+export default function CsvFile({ setNewFile }: Props): React.ReactElement {
   const handleUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files ?? null;
     const file = files === null ? null : files[0];
@@ -26,10 +26,8 @@ const CsvFile = ({ setNewFile }: Props): React.ReactElement => {
   };
 
   return (
-    <div>
+    <div className="m-2">
       <input type="file" className="file-input" onChange={handleUpload} />
     </div>
   );
-};
-
-export default CsvFile;
+}

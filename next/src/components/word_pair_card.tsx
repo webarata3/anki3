@@ -17,7 +17,7 @@ export default function WordPairCard({
 }): React.ReactElement {
   return (
     <li
-      className={clsx('py-2 border-b', clicked && 'bg-accent/20')}
+      className={clsx('py-2 border-b', clicked && 'bg-secondary/10')}
       onClick={() => handleClick(index)}
     >
       <WordCard

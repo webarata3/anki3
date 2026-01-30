@@ -1,7 +1,7 @@
+import '@/app/globals.css';
 import clsx from 'clsx';
 import type { Metadata } from 'next';
 import { Kosugi_Maru } from 'next/font/google';
-import './globals.css';
 
 const kosugiMaru = Kosugi_Maru({
   subsets: ['cyrillic', 'latin'],

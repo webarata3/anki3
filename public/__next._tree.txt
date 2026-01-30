@@ -1,0 +1,7 @@
+:HL["/_next/static/chunks/7e8aaf2a66ebc9f6.css","style"]
+:HL["/_next/static/chunks/323dd2db32fda2f4.css","style"]
+:HL["/_next/static/media/2d9580cd2d6dd3ad-s.p.76b5d84c.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/80bb744e92754df7-s.p.1eaf03ad.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/ea56df5a5c166b6e-s.p.ddc75aba.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/chunks/20dbf1389733e0f2.css","style"]
+0:{"buildId":"ouW9J4OoPCljVAsTCKcph","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":true},"staleTime":300}

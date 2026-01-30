@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import { PT_Serif } from 'next/font/google';
+import { TfiNewWindow } from 'react-icons/tfi';
 
 const ptSerif = PT_Serif({
   variable: '--font-pt-serif',
@@ -28,9 +29,10 @@ export default function WordCard({
           href={`https://translate.google.co.jp/?hl=ja&sl=en&tl=ja&text=${words[0]}&op=translate`}
           target="_blank"
           onClick={event => event.stopPropagation()}
-          className={clsx('text-blue', !isView && 'invisible')}
+          className={clsx('text-primary flex text-nowrap', !isView && 'invisible')}
         >
-          Google翻訳
+          <span className="mr-1">Google翻訳</span>
+          <TfiNewWindow />
         </a>
       ) : (
         <></>

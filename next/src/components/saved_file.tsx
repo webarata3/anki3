@@ -19,7 +19,7 @@ export default function SavedFile({ setText, fileNames }: Props): React.ReactEle
   };
 
   return (
-    <>
+    <div className="m-2">
       {fileNames === null ? (
         <div>Loading...</div>
       ) : fileNames.length === 0 ? (
@@ -29,6 +29,6 @@ export default function SavedFile({ setText, fileNames }: Props): React.ReactEle
           <FileList fileNames={fileNames} handleOk={handleOk} />
         </div>
       )}
-    </>
+    </div>
   );
 }

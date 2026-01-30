@@ -5,18 +5,19 @@ import FileName from '@/components/file_name';
 import Footer from '@/components/footer';
 import Header from '@/components/header';
 import LangSelect from '@/components/lang_select';
+import { localStorageService } from '@/components/local_storage_service';
 import { saveFile } from '@/components/localstorage_util';
 import SavedFile from '@/components/saved_file';
 import { CsvReader, LANG_TYPE, LangType, WordPair } from '@/components/types';
 import WordPairCard from '@/components/word_pair_card';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 export default function Home(): React.ReactElement {
-  const [selectedLang, setSelectedLang] = React.useState<LangType>(LANG_TYPE.JAPANESE);
-  const [fileName, setFileName] = React.useState<string | null>(null);
-  const [wordPairs, setWordPairs] = React.useState<WordPair[] | null>(null);
-  const [fileNames, setFileNames] = React.useState<string[]>([]);
-  const [clickedIndexes, setClickedIndexes] = React.useState<boolean[]>([]);
+  const [selectedLang, setSelectedLang] = useState<LangType>(LANG_TYPE.JAPANESE);
+  const [fileName, setFileName] = useState<string | null>(null);
+  const [wordPairs, setWordPairs] = useState<WordPair[] | null>(null);
+  const [fileNames, setFileNames] = useState<string[]>([]);
+  const [clickedIndexes, setClickedIndexes] = useState<boolean[]>([]);
 
   const setText = (text: string, fileName: string, isInit = false): void => {
     const csvReader = new CsvReader(text);
@@ -24,15 +25,11 @@ export default function Home(): React.ReactElement {
     setWordPairs(tempWordPairs);
     const initialClickedIndexes: boolean[] = Array(tempWordPairs.length).fill(false);
     if (isInit) {
-      const tempClickedIndexes = localStorage.getItem('clickedIndexes');
-      if (tempClickedIndexes === null) {
-        setClickedIndexes(initialClickedIndexes);
-      } else {
-        const clickedArray = tempClickedIndexes.split('').map(v => v === '1');
-        setClickedIndexes(clickedArray);
-      }
+      const tempClickedIndexes = localStorageService.loadClickedIndexes();
+      setClickedIndexes(tempClickedIndexes ?? initialClickedIndexes);
     } else {
-      localStorage.setItem('lastOpenedFile', fileName);
+      localStorageService.saveLastOpenedFile(fileName);
+      localStorageService.saveClickedIndexes(initialClickedIndexes);
       setClickedIndexes(initialClickedIndexes);
     }
     setFileName(fileName);
@@ -49,15 +46,12 @@ export default function Home(): React.ReactElement {
   };
 
   useEffect(() => {
-    const csvNames = localStorage.getItem('csvNames');
-    if (csvNames === null) {
-      setFileNames([]);
-      return;
-    }
-    setFileNames(csvNames.split(','));
-    const lastOpenedFile = localStorage.getItem('lastOpenedFile');
+    const csvNames = localStorageService.loadCsvNames();
+    setFileNames(csvNames);
+    if (csvNames.length === 0) return;
+    const lastOpenedFile = localStorageService.loadLastOpendFile();
     if (lastOpenedFile !== null) {
-      setText(localStorage.getItem(lastOpenedFile) || '', lastOpenedFile, true);
+      setText(localStorageService.loadCsv(lastOpenedFile), lastOpenedFile, true);
     }
   }, []);
 
@@ -65,7 +59,7 @@ export default function Home(): React.ReactElement {
     const newClickedIndexes = [...clickedIndexes];
     newClickedIndexes[index] = !newClickedIndexes[index];
     setClickedIndexes(newClickedIndexes);
-    localStorage.setItem('clickedIndexes', newClickedIndexes.map(v => (v ? '1' : '0')).join(''));
+    localStorageService.saveClickedIndexes(newClickedIndexes);
   };
 
   return (
@@ -76,8 +70,16 @@ export default function Home(): React.ReactElement {
         <CsvFile setNewFile={setNewFile} />
         <FileName fileName={fileName} />
         <LangSelect selectedWord={selectedLang} changeLang={changeLang} />
+        <div>
+          <button
+            className="btn"
+            onClick={() => setClickedIndexes(Array(clickedIndexes.length).fill(false))}
+          >
+            チェックをすべて外す
+          </button>
+        </div>
         {wordPairs !== null && (
-          <ul>
+          <ul className="border-t-1">
             {wordPairs.map((pair, index) => (
               <WordPairCard
                 key={index}
