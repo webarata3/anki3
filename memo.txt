@@ -1,3 +1,9 @@
 pnpm create next-app@latest next --yes  
 
 pnpm dlx shadcn@latest init
+
+pnpm add -D license-checker
+
+npx oss-attribution-generator \
+  --package-json ./package.json \
+  --output public/ATTRIBUTION.txt
