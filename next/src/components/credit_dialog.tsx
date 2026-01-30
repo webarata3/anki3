@@ -28,9 +28,9 @@ export default function CreditDialog({ isOpen, close }: Props): React.ReactEleme
               </a>
             )}
             {info.licenseText && (
-              <pre className="mt-3 p-4 bg-gray-100 text-xs overflow-x-auto whitespace-pre-wrap">
-                {info.licenseText}
-              </pre>
+              <div className="w-full overflow-x-scroll">
+                <pre className="mt-3 p-4 bg-gray-100 w-full text-xs">{info.licenseText}</pre>
+              </div>
             )}
           </section>
         ))}
