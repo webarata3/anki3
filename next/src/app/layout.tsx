@@ -20,6 +20,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
+      <head>
+        <link rel="manifest" href="/manifest.webmanifest" />
+      </head>
       <body className={clsx(kosugiMaru.className, 'antialiased bg-white min-h-screen')}>
         {children}
       </body>
