@@ -1,0 +1,11 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/src/app/_not-found/page": [
+      "static/media/0nksC9PgP_wGh21A2KeqGhTtgPvfiwq_-s.p.b319ae39.woff2",
+      "static/media/0nksC9PgP_wGh21A2KeqGhTpgPvfiwq_FQc-s.p.0f033a2d.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}
