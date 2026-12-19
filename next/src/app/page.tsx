@@ -46,13 +46,20 @@ export default function Home(): React.ReactElement {
   };
 
   useEffect(() => {
-    const csvNames = localStorageService.loadCsvNames();
-    setFileNames(csvNames);
-    if (csvNames.length === 0) return;
-    const lastOpenedFile = localStorageService.loadLastOpendFile();
-    if (lastOpenedFile !== null) {
-      setText(localStorageService.loadCsv(lastOpenedFile), lastOpenedFile, true);
-    }
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      const csvNames = localStorageService.loadCsvNames();
+      setFileNames(csvNames);
+      if (csvNames.length === 0) return;
+      const lastOpenedFile = localStorageService.loadLastOpendFile();
+      if (lastOpenedFile !== null) {
+        setText(localStorageService.loadCsv(lastOpenedFile), lastOpenedFile, true);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleClick = (index: number): void => {

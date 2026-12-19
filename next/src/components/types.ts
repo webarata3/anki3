@@ -4,7 +4,6 @@ const LANG_TYPE = {
 } as const;
 
 type LangType = (typeof LANG_TYPE)[keyof typeof LANG_TYPE];
-const LangTypes = Object.values(LANG_TYPE);
 
 type WordPair = {
   key: number;
@@ -56,6 +55,6 @@ class CsvReader {
     return word.split('\n');
   }
 }
-export type { LangType, LangTypes, WordPair };
+export type { LangType, WordPair };
 
 export { CsvReader, LANG_TYPE };
